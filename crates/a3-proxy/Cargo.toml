@@ -1,0 +1,24 @@
+[package]
+name = "a3-proxy"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+a3-win = { path = "../a3-win" }
+base64.workspace = true
+chrono.workspace = true
+flate2.workspace = true
+hex.workspace = true
+native-tls = "0.2"
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-native-tls = "0.3"
+tokio-tungstenite.workspace = true
+url.workspace = true
+uuid.workspace = true

@@ -1,0 +1,30 @@
+# Build outputs
+/target/
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.tar.gz
+
+# Runtime data & local secrets (NEVER commit)
+/data/
+/.private/
+/broker/
+/oracle/
+*.pck
+*.dpapi.json
+*.maFile
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+admin-session*.json
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

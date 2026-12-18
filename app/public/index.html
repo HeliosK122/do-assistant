@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="controller-runtime" content="lite">
+  <meta name="control-token" content="__TOKEN__">
+  <title>Dungekon Online 挂机助手</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/layout.css">
+  <link rel="stylesheet" href="/views.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand">
+        <span class="platform-brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="5" cy="6" r="2"></circle>
+            <circle cx="19" cy="6" r="2"></circle>
+            <circle cx="12" cy="20" r="2"></circle>
+            <line x1="6.7" y1="7.2" x2="9.7" y2="9.9"></line>
+            <line x1="17.3" y1="7.2" x2="14.3" y2="9.9"></line>
+            <line x1="12" y1="15" x2="12" y2="18"></line>
+          </svg>
+        </span>
+        <span class="platform-brand-text">
+          <span class="platform-brand-name">DO 助手</span>
+          <span class="platform-brand-sub" id="platformBrandSub">连接中…</span>
+        </span>
+      </div>
+      <div class="plugin-switcher-wrap">
+        <button id="platformPluginSwitcher" class="plugin-switcher" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="platformPluginPopover" style="pointer-events:none;cursor:default;" aria-disabled="true">
+          <span class="ps-dot offline" id="psDot" aria-hidden="true"></span>
+          <span id="psName">Dungekon Online</span>
+          <span class="ps-meta num" id="psMeta"></span>
+          <span class="ps-count" id="psCount"></span>
+          
+        </button>
+        
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-divider" aria-hidden="true"></span>
+      <div class="header-actions">
+        <button data-theme-toggle class="quiet" type="button"><span>深色模式</span></button>
+        <button id="stopAll" class="danger" type="button" data-icon="power" title="停止全部挂机任务并退出程序"><span>终止运行</span></button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="app-sidebar">
+    <nav aria-label="主导航">
+      <button class="sidebar-link active" title="客户端监控" data-nav="monitor" aria-current="page" data-icon="monitor">客户端监控</button>
+      <button id="openSteamMarket" class="sidebar-link" title="Steam 市场" type="button" data-nav="market" data-icon="cart">Steam 市场</button>
+      <button id="openAccounts" class="sidebar-link" title="账号管理" type="button" data-nav="accounts" data-icon="user">账号管理</button>
+      <button class="sidebar-link" title="数据统计" data-nav="statistics" data-icon="chart">数据统计</button>
+      <button class="sidebar-link" title="系统设置" data-nav="appearance" data-icon="settings">系统设置</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection-card">
+        <span class="connection-dot"></span>
+        <span id="connection">正在连接</span>
+        <small id="connectionTime">等待更新</small>
+      </div>
+      <span id="appVersion" class="sidebar-version">DO v0.53.180</span>
+    </div>
+  </aside>
+
+  <main>
+    <section class="workspace">
+      <section class="stats" aria-label="客户端状态概览">
+        <div class="stat-card is-active" data-monitor-filter="all" role="button" tabindex="0" aria-pressed="true">
+          <div class="stat-content">
+            <small>全部客户端</small>
+            <strong id="total">0</strong>
+          </div>
+        </div>
+        <div class="stat-card" data-monitor-filter="running" role="button" tabindex="0" aria-pressed="false">
+          <div class="stat-content">
+            <small>在线运行</small>
+            <strong id="online">0</strong>
+            <span id="onlineHint">共享 CM 稳定</span>
+          </div>
+        </div>
+        <div class="stat-card" id="attentionCard" data-monitor-filter="error" role="button" tabindex="0" aria-pressed="false">
+          <div class="stat-content">
+            <small>需要关注</small>
+            <strong id="errors">0</strong>
+            <button id="openReviews" type="button">待核对 · 0 条</button>
+          </div>
+        </div>
+        <div class="stat-card" id="offlineCard" data-monitor-filter="offline" role="button" tabindex="0" aria-pressed="false">
+          <div class="stat-content">
+            <small>未运行 / 离线</small>
+            <strong id="offline">0</strong>
+            <span id="offlineHint"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="clients">
+        <div class="section-title">
+          <div class="monitor-title">
+            <span class="section-icon" data-icon="pulse"></span>
+            <div>
+              <h2>客户端监控</h2>
+            </div>
+          </div>
+          <div class="port-actions">
+            <button id="discover" class="outline" type="button" data-icon="refresh"><span>同步账号</span></button>
+          </div>
+        </div>
+
+        <div class="monitor-controls-row">
+          <div class="toolbar">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input id="search" type="search" placeholder="搜索账号或 SteamID" aria-label="搜索客户端">
+            </div>
+            <select id="filter" aria-label="筛选状态">
+              <option value="all">全部状态</option>
+              <option value="running">在线运行</option>
+              <option value="error">需要关注</option>
+              <option value="offline">未运行 / 离线</option>
+            </select>
+          </div>
+
+          <div class="batch">
+            <label><input type="checkbox" id="selectAll"> 全选</label>
+            <span id="selectedCount">0 / 0</span>
+            <div class="batch-buttons">
+              <button id="start" class="primary" type="button" data-icon="play">启动运行</button>
+              <button id="pause" type="button" data-icon="pause">暂停挂机</button>
+              <button id="refresh" type="button" data-icon="refresh">刷新</button>
+              <button id="remove" type="button" data-icon="trash" class="danger">移除</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>客户端 / SteamID</th>
+                <th>游戏状态</th>
+                <th>挂机与最近结果</th>
+                <th>最近更新</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" class="empty">等待客户端状态…</div>
+        </div>
+
+        <footer class="list-footer">
+          <p class="footnote">点击行展开详情 · / 搜索 · Esc 收起</p>
+          <div class="pagination">
+            <span id="pageSummary">共 0 个客户端</span>
+            <select id="pageSize" aria-label="每页客户端数">
+              <option value="25" selected>25 / 页</option>
+              <option value="50">50 / 页</option>
+              <option value="100">100 / 页</option>
+            </select>
+            <button id="previousPage" type="button" aria-label="上一页" data-icon="chevronLeft"></button>
+            <div id="pageNumbers"></div>
+            <button id="nextPage" type="button" aria-label="下一页" data-icon="chevronRight"></button>
+          </div>
+        </footer>
+      </div>
+
+      <dialog id="settingsDrawer" aria-labelledby="detailTitle">
+        <div class="section-title">
+          <div>
+            <h2 id="detailTitle">客户端记录</h2>
+            <p id="detailSub">选择客户端查看状态、日志与核对记录</p>
+          </div>
+          <button id="closeSettings" type="button">关闭</button>
+        </div>
+        <nav class="settings-tabs" aria-label="客户端记录分区">
+          <button type="button" data-record-panel="overview" aria-pressed="true">概览</button>
+          <button type="button" data-record-panel="logs" aria-pressed="false">日志</button>
+          <button type="button" data-record-panel="reviews" aria-pressed="false">核对</button>
+        </nav>
+        <section id="recordOverview" class="settings-panel"></section>
+        <section id="recordLogs" class="settings-panel" hidden>
+          <h3>客户端日志</h3>
+          <div id="logs" class="logs">暂无记录</div>
+        </section>
+        <section id="recordReviews" class="settings-panel" hidden>
+          <h3>核对记录</h3>
+          <div id="recordReviewSummary"></div>
+          <button id="openRecordReviews" type="button">查看并核对原操作</button>
+        </section>
+      </dialog>
+    </section>
+  </main>
+
+  <dialog id="overviewDialog">
+    <div class="section-title">
+      <h2>数据统计</h2>
+      <button type="button" data-close-dialog="overviewDialog">关闭</button>
+    </div>
+    <p class="hint">全部账号 · 成交净收益折算 CNY · 北京时间</p>
+  </dialog>
+
+  <dialog id="appearanceDialog">
+    <div class="section-title">
+      <h2>系统设置</h2>
+      <button type="button" data-close-dialog="appearanceDialog">关闭</button>
+    </div>
+    <div class="settings-grid">
+      <section class="settings-card">
+        <div class="settings-sec">
+          <div class="settings-sec-h">
+            <div>
+              <h3>外观模式</h3>
+              <p>实时切换浅色与深色界面，不影响运行中的任务或连接。</p>
+            </div>
+          </div>
+          <div class="theme-options">
+            <button type="button" data-set-theme="light" class="theme-option" aria-pressed="true">
+              <div class="theme-mini is-light" aria-hidden="true">
+                <div class="theme-mini-rail">
+                  <div style="height:12px;border-radius:4px;background:#e6d9ff;border-left:2px solid #7946f4;"></div>
+                  <div style="height:8px;border-radius:3px;background:#dfe2e9;"></div>
+                  <div style="height:8px;border-radius:3px;background:#dfe2e9;"></div>
+                </div>
+                <div class="theme-mini-body">
+                  <div style="height:18px;border-radius:5px;background:#ffffff;"></div>
+                  <div style="flex:1;border-radius:5px;background:#ffffff;"></div>
+                </div>
+              </div>
+              <div class="theme-option-foot"><span>浅色模式（iOS-C）</span></div>
+            </button>
+            <button type="button" data-set-theme="dark" class="theme-option" aria-pressed="false">
+              <div class="theme-mini is-dark" aria-hidden="true">
+                <div class="theme-mini-rail">
+                  <div style="height:12px;border-radius:4px;background:#251539;border-left:2px solid #b48aff;"></div>
+                  <div style="height:8px;border-radius:3px;background:#1f252e;"></div>
+                  <div style="height:8px;border-radius:3px;background:#1f252e;"></div>
+                </div>
+                <div class="theme-mini-body">
+                  <div style="height:18px;border-radius:5px;background:#06080a;"></div>
+                  <div style="flex:1;border-radius:5px;background:#06080a;"></div>
+                </div>
+              </div>
+              <div class="theme-option-foot"><span>深色模式（OLED 纯黑）</span></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-sec">
+          <div class="settings-sec-h">
+            <div>
+              <h3>代理与节点管理</h3>
+              <p>导入 Clash Verge / 订阅 / YAML 或手动代理，热切换账号固定出口，并配置断线自动故障转移。</p>
+            </div>
+            <button type="button" id="openSystemAccountNetwork" class="primary">管理代理与节点</button>
+          </div>
+        </div>
+
+        <div class="settings-sec">
+          <div class="settings-sec-h">
+            <div>
+              <h3>问题诊断导出</h3>
+              <p>生成脱敏运行诊断包，自动隐藏账号、令牌、密码与原始授权文件，可先在线预览再保存到本机。</p>
+            </div>
+            <button type="button" id="exportDiagnostics" class="outline">生成诊断文件</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="diagnosticDialog" aria-labelledby="diagnosticTitle">
+    <div class="section-title">
+      <h2 id="diagnosticTitle">问题诊断文件</h2>
+      <button type="button" data-close-dialog="diagnosticDialog">关闭</button>
+    </div>
+    <p class="hint">账号和设备名称已隐藏。文件只包含版本、运行状态和近期运行记录，不包含密码、登录信息、授权文件或原始日志。</p>
+    <p id="diagnosticStatus" role="status" aria-live="polite"></p>
+    <label class="field" for="diagnosticPreview">文件内容
+      <textarea id="diagnosticPreview" readonly spellcheck="false"></textarea>
+    </label>
+    <div class="save-actions">
+      <button type="button" data-close-dialog="diagnosticDialog">取消</button>
+      <button type="button" id="saveDiagnostics" class="primary" disabled>保存诊断文件</button>
+    </div>
+  </dialog>
+
+  <dialog id="renameDialog">
+    <form id="renameForm">
+      <h2>修改客户端备注</h2>
+      <p id="renameTarget" class="hint"></p>
+      <label class="field">备注
+        <input id="renameValue" maxlength="80" autocomplete="off">
+      </label>
+      <p class="hint">留空恢复默认名称；不影响挂机状态。</p>
+      <div class="save-actions">
+        <button type="button" id="renameCancel">取消</button>
+        <button class="primary" type="submit">保存备注</button>
+      </div>
+      <p id="renameStatus" class="hint" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="reviewsDialog">
+    <div class="section-title">
+      <h2>待核对事项</h2>
+      <button id="closeReviews" type="button">关闭</button>
+    </div>
+    <p class="hint">核对依据原请求和回执检查未决操作。证据不足时保留原记录，不会通过点击按钮直接清除责任。</p>
+    <label class="field">显示
+      <select id="reviewFilter">
+        <option value="pending">待核对</option>
+        <option value="audit">历史审计（不阻塞运行）</option>
+        <option value="resolved">已核对</option>
+        <option value="all">全部记录</option>
+      </select>
+    </label>
+    <div id="reviewItems"></div>
+    <p id="reviewStatus" class="hint" role="status"></p>
+  </dialog>
+
+  <dialog id="steamMarketDialog">
+    <div class="section-title">
+      <h2>Steam 市场</h2>
+      <button id="closeSteamMarket" type="button">关闭</button>
+    </div>
+    <div class="market-inline-bar">
+      <button id="scanSteamMarket" type="button" class="primary">读取库存</button>
+      <label class="market-inline-check"><input id="steamOnlyValuable" type="checkbox" checked> 隐藏低价资产</label>
+      <button id="prepareGameSale" type="button" class="outline">核对勾选物品</button>
+      <button id="exportSteamMarket" type="button" class="outline">导出勾选草稿</button>
+      <span id="steamMarketStatus" class="hint" role="status"></span>
+    </div>
+    <div class="steam-table">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:44px;"><input id="steamMarketAll" type="checkbox" aria-label="全选"></th>
+            <th>客户端</th>
+            <th>物品</th>
+            <th>位置</th>
+            <th class="num">数量</th>
+            <th class="num">最低在售价</th>
+            <th class="num">售价草稿</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="steamMarketRows"></tbody>
+      </table>
+    </div>
+    <footer id="marketSelection" class="market-page-footer"></footer>
+    <section id="marketBatchPreview" hidden>
+      <h3>核对批量出售</h3>
+      <div id="marketBatchSummary"></div>
+      <p class="hint">仅确认本批次精确匹配的卖单。</p>
+      <div class="save-actions">
+        <button id="cancelMarketBatch" type="button">取消核对</button>
+        <button id="submitMarketBatch" type="button" class="primary">确认提交</button>
+      </div>
+    </section>
+    <div id="marketBatchProgress"></div>
+    <p id="steamMarketErrors" class="hint"></p>
+  </dialog>
+
+  <dialog id="controllerExitDialog" class="confirm-dialog" aria-labelledby="controllerExitTitle" aria-describedby="controllerExitDescription">
+    <h2 id="controllerExitTitle">终止运行并退出中控？</h2>
+    <p id="controllerExitDescription">将安全停止运行中的挂机任务并退出程序。</p>
+    <p id="controllerExitHint" class="hint">账号、代理和账本数据会完整保留；仅支持在运行中控的本机操作。</p>
+    <p id="controllerExitStatus" class="hint" role="status" aria-live="polite" hidden></p>
+    <div id="controllerExitActions" class="save-actions">
+      <button id="cancelControllerExit" type="button" autofocus>继续运行</button>
+      <button id="confirmControllerExit" type="button" class="danger">确认退出中控</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="/platform-auth.js"></script>
+  <script src="/app.js"></script>
+  <script src="/diagnostic-export.js"></script>
+  <script src="/workspace.js"></script>
+  <script src="/tbh-cyber-adapter.js"></script>
+  <script src="/tbh-state-stream.js"></script>
+  <script src="/market-currency.js"></script>
+  <script src="/daily-income.js"></script>
+  <script src="/market-adapter.js"></script>
+  <script src="/market-workspace.js"></script>
+  <script src="/market-auto.js"></script>
+  <script src="/market-queue.js"></script>
+  <script src="/steam-market.js"></script>
+  <script src="/accounts.js"></script>
+  <script src="/account-network.js"></script>
+  <script src="/steam-reprice.js"></script>
+  <script src="/market-records.js"></script>
+  <script src="/market-inventory.js"></script>
+  <script src="/steam-gift.js"></script>
+  <script src="/dko-trade.js"></script>
+  <script src="/platform-hub.js"></script>
+</body>
+</html>

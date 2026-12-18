@@ -1,0 +1,23 @@
+[package]
+name = "worker-dko"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Standalone sandboxed worker for Dungekon Online (AppID 5639130)"
+
+[dependencies]
+a3-win = { path = "../../crates/a3-win" }
+base64.workspace = true
+clap.workspace = true
+dko-backend = { path = "../../crates/dko-backend" }
+dko-protocol = { path = "../../crates/dko-protocol" }
+dko-sim = { path = "../../crates/dko-sim" }
+platform-ipc = { path = "../../crates/platform-ipc" }
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+axum.workspace = true

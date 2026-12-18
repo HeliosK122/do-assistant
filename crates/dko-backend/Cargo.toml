@@ -1,0 +1,19 @@
+[package]
+name = "dko-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Async HTTPS JSON REST backend for Dungekon Online (AppID 5639130) with per-account proxy enforcement and BlockedUnknown write isolation"
+
+[dependencies]
+dko-protocol = { path = "../dko-protocol" }
+hex = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+axum = { workspace = true }

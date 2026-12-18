@@ -1,0 +1,237 @@
+/* SteamHub Design System Tokens — Pixel-locked OLED / iOS-C Palette (0% Color Drift) */
+:root {
+  color-scheme: light;
+  --bg: #f2f3f7;
+  --header: #fafbfc;
+  --sidebar: #fafbfc;
+  --panel: #ffffff;
+  --panel-soft: #f5f6f9;
+  --panel-raised: #ffffff;
+  --line: #dfe2e9;
+  --detail-line: #eceef4;
+  --table-line: #edf0f5;
+  --surface-lift: 0 1px 2px rgba(32, 38, 54, 0.04), 0 6px 18px rgba(32, 38, 54, 0.03);
+  --popover-shadow: 0 12px 34px rgba(32, 38, 54, 0.14), 0 2px 6px rgba(32, 38, 54, 0.06);
+  --dialog-shadow: 0 20px 52px rgba(20, 26, 40, 0.18), 0 4px 14px rgba(20, 26, 40, 0.08);
+  --shell-edge: 0 1px 0 rgba(32, 38, 54, 0.05);
+  --rail-edge: 1px 0 0 rgba(32, 38, 54, 0.05);
+  --backdrop: rgba(18, 22, 33, 0.34);
+
+  --text: #292e38;
+  --text-2: #4b5364;
+  --muted: #646e80;
+
+  --accent: #7946f4;
+  --accent-strong: #6732d0;
+  --accent-soft: #e6d9ff;
+  --solid-accent: #7946f4;
+  --hover: #f1eef7;
+  --selected: rgba(121, 70, 244, 0.045);
+
+  --success: #007648;
+  --success-bg: #cef4e1;
+  --warning: #906421;
+  --warning-bg: #fbf3e3;
+  --error: #aa415a;
+  --error-bg: #fbedf1;
+  --chart-previous: #6e85a0;
+
+  /* 4-tier Typography Scale */
+  --fs-kpi: 26px;
+  --fs-title: 15px;
+  --fs-body: 13.5px;
+  --fs-meta: 12px;
+
+  /* 5-tier Border Radius Scale */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --header-h: 64px;
+  --sidebar-w: 86px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --header: #050608;
+  --sidebar: #050608;
+  --panel: #06080a;
+  --panel-soft: #0b0e12;
+  --panel-raised: #12161d;
+  --line: #1f252e;
+  --detail-line: #151a22;
+  --table-line: #151a22;
+  --surface-lift: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --popover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px rgba(0, 0, 0, 0.72);
+  --dialog-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.82);
+  --shell-edge: 0 1px 0 rgba(255, 255, 255, 0.05);
+  --rail-edge: 1px 0 0 rgba(255, 255, 255, 0.05);
+  --backdrop: rgba(0, 0, 0, 0.68);
+
+  --text: #eef1f7;
+  --text-2: #c7d0df;
+  --muted: #a5b3c7;
+
+  --accent: #b48aff;
+  --accent-strong: #c5a4ff;
+  --accent-soft: #251539;
+  --solid-accent: #8b50df;
+  --hover: #15131d;
+  --selected: rgba(180, 138, 255, 0.09);
+
+  --success: #42e6a0;
+  --success-bg: #073022;
+  --warning: #ffc56b;
+  --warning-bg: #30210b;
+  --error: #ff91aa;
+  --error-bg: #35121e;
+  --chart-previous: #879eb7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.num,
+strong,
+time,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+th.num,
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 110, 128, 0.25);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 110, 128, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

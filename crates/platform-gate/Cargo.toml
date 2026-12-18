@@ -1,0 +1,12 @@
+[package]
+name = "platform-gate"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+a3-win = { path = "../a3-win" }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+platform-ipc = { path = "../platform-ipc" }

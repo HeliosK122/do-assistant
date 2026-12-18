@@ -1,0 +1,20 @@
+{
+  "gameCode": "dko",
+  "displayName": "Dungekon Online",
+  "appId": 5639130,
+  "ticketIdentity": "dungekon",
+  "marketAppId": 5639130,
+  "marketContextId": 2,
+  "executable": "worker-dko.exe",
+  "readonlyProbe": false,
+  "protocolVersion": "hub-ipc-v1",
+  "sha256": "a700b69823597bdd52723308fae5b51a496b90b31d719e1a3f1f5550bd3a96df",
+  "dkoRuntime": {
+    "allowCharCreate": true,
+    "defaultClass": "knight",
+    "enableLiveExport": false,
+    "enableManualTradeHouse": true,
+    "minExportValueMinor": 10,
+    "marketCurrency": 1
+  }
+}
